@@ -1,0 +1,1231 @@
+/* =====================================================
+   1. DESIGN TOKENS
+   Every colour, font and size is defined once here and
+   reused below, so the same thing always looks the same.
+   ===================================================== */
+:root {
+   /* ---- Colours ---- */
+   --orange: #F58220;
+   /* main orange: buttons, accents, orange text */
+   --orange-dark: #D96D0E;
+   /* button hover colour */
+   --orange-soft: #FF9A45;
+   /* big orange panels (testimonial, Fresh Picks) */
+   --peach: #F5C8B4;
+   /* peach vase, peach dot */
+   --peach-pale: #FFE3D3;
+   /* pale peach (Details button, product circle) */
+   --mist: #EBEFEF;
+   /* pale blue-grey panels */
+   --light-grey: #F4F4F4;
+   /* light grey panels */
+   --ink: #1D1B19;
+   /* near-black headings */
+   --grey: #7A746D;
+   /* grey body text and small labels */
+   --border: #ECECEC;
+   /* thin card borders */
+   --white: #FFFFFF;
+
+   /* ---- Font families ---- */
+   --serif: "Cormorant Garamond", Georgia, serif;
+   /* headings and big numbers */
+   --sans: "Inter", Arial, sans-serif;
+   /* all other text */
+
+   /* ---- Font sizes (same size = same job everywhere) ---- */
+   --fs-title: 38px;
+   /* page title (h1) */
+   --fs-head: 16px;
+   /* small uppercase serif headings */
+   --fs-num: 22px;
+   /* big serif numbers (12k+, $0, 100%) */
+   --fs-body: 12px;
+   /* normal paragraph text */
+   --fs-label: 10px;
+   /* tiny uppercase labels, nav, buttons */
+}
+
+/* =====================================================
+   2. RESET & BASE STYLES
+   ===================================================== */
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+/* box-sizing: padding stays inside width */
+body {
+   font-family: var(--sans);
+   font-size: var(--fs-body);
+   line-height: 1.6;
+   color: var(--ink);
+   background: #E6E6E3;
+}
+
+ul {
+   list-style: none;
+}
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+/* The white page in the middle, 1100px wide */
+.site-header,
+main,
+.site-footer {
+   max-width: 1100px;
+   margin: 0 auto;
+   background: var(--white);
+}
+
+/* Hidden label text, still read by screen readers (accessibility) */
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip: rect(0 0 0 0);
+}
+
+/* Visible outline when using the keyboard (accessibility) */
+:focus-visible {
+   outline: 2px solid var(--orange);
+   outline-offset: 2px;
+}
+
+/* =====================================================
+   3. REUSABLE TEXT STYLES
+   ===================================================== */
+.orange-text {
+   color: var(--orange);
+}
+
+.grey-text {
+   color: var(--grey);
+}
+
+.white-text {
+   color: var(--white);
+}
+
+/* Tiny uppercase labels with wide letter spacing */
+.label {
+   font-size: var(--fs-label);
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   font-weight: 500;
+}
+
+/* Small uppercase serif headings (Our signature collection, Small rituals, ...) */
+.small-heading {
+   font-family: var(--serif);
+   font-size: var(--fs-head);
+   font-weight: 600;
+   letter-spacing: .12em;
+   text-transform: uppercase;
+   line-height: 1.4;
+}
+
+.body-text {
+   font-size: var(--fs-body);
+   color: var(--grey);
+}
+
+/* =====================================================
+   4. REUSABLE BUTTONS
+   ===================================================== */
+/* Main button: solid orange rectangle with white uppercase text */
+.btn {
+   display: inline-block;
+   background: var(--orange);
+   color: var(--white);
+   font-size: var(--fs-label);
+   font-weight: 600;
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   padding: 12px 26px;
+   transition: background .2s;
+   /* smooth colour change on hover */
+}
+
+.btn:hover {
+   background: var(--orange-dark);
+}
+
+/* Soft button: pale peach background with orange text (the "Details" button) */
+.btn-soft {
+   background: var(--peach-pale);
+   color: var(--orange);
+   padding: 10px 18px;
+}
+
+.btn-soft:hover {
+   background: #FFD2B8;
+}
+
+/* Arrow buttons: small rectangle, white outline, white text */
+.arrow-btn {
+   width: 28px;
+   height: 22px;
+   border: 1px solid var(--white);
+   background: transparent;
+   color: var(--white);
+   font-size: 11px;
+   cursor: pointer;
+}
+
+.arrow-filled {
+   background: var(--white);
+   color: var(--orange);
+}
+
+/* the filled "next" arrow */
+.arrow-round {
+   width: 22px;
+   height: 22px;
+   border-radius: 50%;
+}
+
+/* round version (Fresh picks) */
+.arrows {
+   display: flex;
+   gap: 6px;
+}
+
+/* =====================================================
+   5. REUSABLE SHAPES (circles used as pictures)
+   ===================================================== */
+/* Orange fruit: a circle (border-radius 50%) with a light-to-dark gradient */
+.orange {
+   position: absolute;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 30%, #FFA04D, #E8690F 70%);
+   box-shadow: 0 8px 12px rgba(0, 0, 0, .12);
+}
+
+/* Orange slice: a circle with stripes (repeating-conic-gradient) and an orange rim */
+.slice {
+   position: absolute;
+   width: 60px;
+   height: 60px;
+   border-radius: 50%;
+   background: repeating-conic-gradient(#FFB066 0 8deg, var(--white) 8deg 12deg);
+   border: 4px solid var(--orange);
+}
+
+/* =====================================================
+   SECTION 1: HEADER
+   ===================================================== */
+/* Flexbox row: logo left, nav middle, actions right */
+.header-bar {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   flex-wrap: wrap;
+   padding: 18px 32px;
+}
+
+.logo {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.logo-mark {
+   background: var(--orange);
+   color: var(--white);
+   font-family: var(--serif);
+   font-size: 16px;
+   font-weight: 600;
+   padding: 7px 11px;
+}
+
+/* orange square */
+.logo-text {
+   font-family: var(--serif);
+   font-size: 12px;
+   font-weight: 600;
+   letter-spacing: .2em;
+   line-height: 1.2;
+}
+
+.logo-text em {
+   font-style: normal;
+   color: var(--orange);
+}
+
+.nav-links {
+   display: flex;
+   gap: 22px;
+   flex-wrap: wrap;
+}
+
+.nav-links a {
+   font-size: var(--fs-label);
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   color: var(--grey);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+   color: var(--ink);
+}
+
+/* current/hovered link turns dark */
+
+.header-actions {
+   display: flex;
+   align-items: center;
+   gap: 16px;
+}
+
+.sign-in {
+   font-size: var(--fs-label);
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   color: var(--grey);
+}
+
+/* Rounded "Bag" button: pill shape (border-radius 999px), light orange outline */
+.bag-btn {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   border: 1px solid #F7C9A0;
+   border-radius: 999px;
+   color: var(--orange);
+   font-size: var(--fs-label);
+   letter-spacing: .12em;
+   text-transform: uppercase;
+   padding: 5px 14px;
+   transition: background .2s;
+}
+
+.bag-btn:hover {
+   background: #FFF3EA;
+}
+
+.bag-dot {
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   background: var(--orange);
+}
+
+/* small orange circle */
+
+/* Page title: big serif, uppercase, wide letter spacing */
+.page-title {
+   font-family: var(--serif);
+   font-size: clamp(26px, 4vw, var(--fs-title));
+   font-weight: 600;
+   letter-spacing: .1em;
+   text-transform: uppercase;
+   line-height: 1.25;
+   padding: 40px 32px 30px;
+}
+
+/* =====================================================
+   SECTION 2: HERO
+   ===================================================== */
+/* Grid: two equal columns. Soft diagonal gradient background */
+.hero {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   min-height: 420px;
+   background: linear-gradient(110deg, #F1EEEA, #EEEAE6 58%, #F0EDE9);
+}
+
+.hero-text {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   justify-content: center;
+   padding: 42px 48px 42px 56px;
+   max-width: 520px;
+}
+
+.hero-intro {
+   color: var(--grey);
+   margin-bottom: 10px;
+}
+
+.hero .small-heading {
+   margin: 36px 0 10px;
+   font-size: 18px;
+   letter-spacing: .13em;
+}
+
+.finishes {
+   display: flex;
+   align-items: center;
+   gap: 5px;
+   font-size: 11px;
+   color: var(--grey);
+}
+
+.dot {
+   width: 12px;
+   height: 12px;
+   border-radius: 50%;
+}
+
+/* tiny colour circles */
+.dot-1 {
+   background: var(--orange);
+}
+
+.dot-2 {
+   background: #FBB277;
+}
+
+.dot-3 {
+   background: var(--peach);
+}
+
+.hero-copy {
+   color: var(--grey);
+   margin: 18px 0 24px;
+}
+
+/* Picture area. position: relative lets the shapes inside use absolute positions */
+.hero-art {
+   position: relative;
+   overflow: hidden;
+   min-height: 420px;
+}
+
+.shelf {
+   position: absolute;
+   left: 4%;
+   right: 8%;
+   bottom: 60px;
+   height: 58px;
+   background: linear-gradient(180deg, #F7F6F4, #F3F1EE);
+}
+
+/* CSS shape: narrow peach-vase display ledge, matching the reference still life. */
+.shelf::before {
+   content: "";
+   position: absolute;
+   right: 3%;
+   top: -15px;
+   width: 34%;
+   height: 9px;
+   background: #F5B99F;
+}
+
+/* CSS shape: soft oval shadow beneath the small vase. */
+.shelf::after {
+   content: "";
+   position: absolute;
+   right: 22%;
+   bottom: 4px;
+   width: 50px;
+   height: 10px;
+   border-radius: 50%;
+   background: #E4E1DC;
+}
+
+/* light floor */
+.vase-white {
+   position: absolute;
+   z-index: 2;
+   left: 19%;
+   bottom: 86px;
+   width: 104px;
+   height: 110px;
+   border-radius: 48% 48% 43% 43%;
+   background: radial-gradient(ellipse at 34% 22%, #FFF 0 18%, #F4F3F1 48%, #D9D7D3 100%);
+   box-shadow: 0 12px 20px rgba(0, 0, 0, .12);
+}
+
+/* white round vase */
+.stems {
+   position: absolute;
+   z-index: 1;
+   left: 19%;
+   bottom: 180px;
+   width: 92px;
+   height: 135px;
+   background:
+      radial-gradient(ellipse at 8% 55%, #718B52 0 48%, transparent 52%) 1px 59px / 27px 13px no-repeat,
+      radial-gradient(ellipse at 92% 48%, #718B52 0 48%, transparent 52%) 59px 49px / 28px 13px no-repeat,
+      radial-gradient(ellipse at 8% 52%, #718B52 0 48%, transparent 52%) 9px 34px / 24px 13px no-repeat,
+      radial-gradient(ellipse at 92% 50%, #718B52 0 48%, transparent 52%) 54px 24px / 27px 13px no-repeat,
+      radial-gradient(ellipse at 50% 50%, #718B52 0 48%, transparent 52%) 25px 2px / 18px 28px no-repeat,
+      linear-gradient(77deg, transparent 48%, #70884F 49% 51%, transparent 52%) 32px 0 / 30px 125px no-repeat,
+      linear-gradient(105deg, transparent 48%, #70884F 49% 51%, transparent 52%) 0 17px / 45px 105px no-repeat,
+      linear-gradient(65deg, transparent 48%, #70884F 49% 51%, transparent 52%) 42px 27px / 40px 100px no-repeat;
+}
+
+/* green stems */
+.vase-peach {
+   position: absolute;
+   z-index: 2;
+   right: 24%;
+   bottom: 134px;
+   width: 46px;
+   height: 86px;
+   border-radius: 5px 5px 7px 7px;
+   background: linear-gradient(90deg, #F3BFA6, #F9D6C4, #F0B79C);
+   box-shadow: 0 3px 8px rgba(141, 92, 67, .12);
+}
+
+/* CSS shape: striped dried stems behind the peach vase. */
+.vase-peach::before {
+   content: "";
+   position: absolute;
+   z-index: 1;
+   left: -33px;
+   top: -80px;
+   width: 8px;
+   height: 92px;
+   transform: rotate(-19deg);
+   background: repeating-linear-gradient(45deg, #D5A66E 0 3px, #F5E3C7 3px 6px);
+   box-shadow: 33px -7px 0 -1px #D5A66E;
+}
+
+/* CSS shape: small green sprig rising from the peach vase. */
+.vase-peach::after {
+   content: "";
+   position: absolute;
+   left: 35px;
+   top: -42px;
+   width: 40px;
+   height: 48px;
+   background:
+      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 18px 2px / 12px 23px no-repeat,
+      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 2px 17px / 22px 11px no-repeat,
+      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 24px 24px / 20px 11px no-repeat,
+      linear-gradient(105deg, transparent 48%, #70884F 49% 52%, transparent 53%) center / 32px 46px no-repeat;
+}
+
+/* peach tall vase */
+.orange-a {
+   z-index: 3;
+   width: 40px;
+   height: 40px;
+   left: 56%;
+   bottom: 78px;
+}
+
+.orange-b {
+   z-index: 3;
+   width: 36px;
+   height: 36px;
+   left: 64%;
+   bottom: 84px;
+}
+
+.orange-c {
+   z-index: 3;
+   width: 17px;
+   height: 17px;
+   left: 14%;
+   bottom: 68px;
+}
+
+.slice-hero {
+   z-index: 3;
+   right: 9%;
+   bottom: 82px;
+   width: 48px;
+   height: 48px;
+   clip-path: polygon(0 68%, 100% 0, 72% 86%, 35% 100%);
+   border-radius: 0;
+}
+
+/* =====================================================
+   SECTION 3: STATS & TESTIMONIAL
+   ===================================================== */
+.stats-bar {
+   display: grid;
+   grid-template-columns: 1fr 1.5fr;
+}
+
+/* left narrower, right wider */
+.stats {
+   display: flex;
+   align-items: center;
+   gap: 32px;
+   background: var(--light-grey);
+   padding: 26px 32px;
+}
+
+.stats div {
+   display: flex;
+   flex-direction: column;
+}
+
+/* Large statistic font size comes from --fs-num; orange draws attention to the numbers. */
+.stat-number {
+   font-family: var(--serif);
+   font-size: var(--fs-num);
+   font-weight: 600;
+   color: var(--orange);
+   line-height: 1.1;
+}
+
+/* Orange testimonial panel uses shared arrow buttons; the filled arrow is the next control. */
+.testimonial {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 24px;
+   background: var(--orange-soft);
+   color: var(--white);
+   padding: 22px 32px;
+}
+
+.quote-mark {
+   font-family: var(--serif);
+   font-size: 32px;
+   line-height: 1;
+}
+
+.testimonial blockquote {
+   flex: 1;
+   text-align: right;
+}
+
+.testimonial figcaption {
+   font-size: var(--fs-label);
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   opacity: .85;
+   margin-top: 4px;
+}
+
+/* =====================================================
+   SECTION 4: COLLECTIONS
+   ===================================================== */
+.collections {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   margin-top: 64px;
+   min-height: 250px;
+}
+
+/* 3 equal columns */
+.col {
+   position: relative;
+   padding: 24px;
+}
+
+/* Column 1 */
+/* The circles and slices are CSS shapes; their orange colors come from the shared shape styles. */
+.col-image {
+   background: var(--mist);
+   overflow: hidden;
+}
+
+.slice-big-a {
+   top: 40px;
+   left: 38%;
+   width: 90px;
+   height: 90px;
+}
+
+.slice-big-b {
+   top: 95px;
+   left: 18%;
+   width: 80px;
+   height: 80px;
+}
+
+.sphere {
+   position: absolute;
+   left: 15%;
+   bottom: 30px;
+   width: 50px;
+   height: 50px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 30%, #FFF, #DDD);
+}
+
+/* white ball */
+
+/* Column 2 */
+.col-rituals {
+   background: var(--light-grey);
+   text-align: center;
+}
+
+/* Small supporting text uses a compact 11px font and the muted grey text color. */
+.col-text {
+   color: var(--grey);
+   margin: 16px 0;
+   font-size: 11px;
+}
+
+.items-card {
+   display: flex;
+   justify-content: space-around;
+   align-items: flex-end;
+   background: var(--white);
+   border-radius: 4px;
+   padding: 16px;
+}
+
+.items-card div {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 6px;
+}
+
+.item {
+   display: block;
+   background: #E5E1DC;
+}
+
+.item-cup {
+   width: 18px;
+   height: 24px;
+   border-radius: 2px;
+}
+
+/* small rectangle */
+.item-dish {
+   width: 38px;
+   height: 16px;
+   border-radius: 0 0 38px 38px;
+   background: #F0EEEB;
+}
+
+/* half circle */
+.item-candle {
+   width: 20px;
+   height: 34px;
+   border-radius: 2px;
+   background: linear-gradient(#F3BFA6, #F9D6C4);
+}
+
+.page-dots {
+   display: flex;
+   justify-content: center;
+   gap: 6px;
+   margin-top: 16px;
+}
+
+.page-dots span {
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   border: 1px solid #CCC;
+}
+
+.page-dots .on {
+   background: var(--orange);
+   border-color: var(--orange);
+}
+
+/* active dot */
+
+/* Column 3 */
+/* Fresh Picks is an orange panel with a large round fruit shape and round arrow buttons. */
+.col-fresh {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   background: var(--orange-soft);
+}
+
+.big-orange {
+   width: 150px;
+   height: 150px;
+   margin: 0 auto;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 30%, #FFB26B, #F07A18 70%);
+   box-shadow: 0 20px 20px rgba(0, 0, 0, .12);
+}
+
+/* =====================================================
+   SECTION 5: CRAFTED SLOWLY
+   ===================================================== */
+.crafted {
+   display: grid;
+   grid-template-columns: 1fr 1.6fr;
+   align-items: center;
+   gap: 32px;
+   padding: 36px 32px;
+}
+
+.crafted .body-text {
+   margin-top: 8px;
+}
+
+.since {
+   font-family: var(--serif);
+   font-style: italic;
+   color: var(--grey);
+   margin-top: 10px;
+}
+
+.feature-cards {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 14px;
+}
+
+.feature-cards li {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   text-align: center;
+   border: 1px solid var(--border);
+   border-radius: 6px;
+   padding: 20px 10px;
+}
+
+/* thin bordered card */
+.feature-cards .highlight {
+   border-color: #F7B98A;
+   box-shadow: 0 0 24px rgba(245, 130, 32, .15);
+}
+
+/* first card: orange border + soft glow */
+/* Card figures use the shared large-number size and orange accent color. */
+.card-number {
+   font-family: var(--serif);
+   font-size: var(--fs-num);
+   font-weight: 600;
+   color: var(--orange);
+}
+
+.feature-cards small {
+   font-size: 11px;
+   color: var(--grey);
+}
+
+/* =====================================================
+   SECTION 6: SHOP / STUDIO PICK
+   ===================================================== */
+.shop {
+   display: grid;
+   grid-template-columns: 1.1fr 1fr;
+   align-items: center;
+   gap: 24px;
+   background: var(--mist);
+   padding: 32px;
+}
+
+.shop-images {
+   display: flex;
+   align-items: center;
+   gap: 32px;
+}
+
+.shop-images figure {
+   position: relative;
+   min-height: 150px;
+}
+
+.fig-bowl {
+   flex: 1.3;
+}
+
+.fig-stems {
+   flex: 1;
+}
+
+.tag {
+   position: absolute;
+   top: -30px;
+   left: 0;
+   background: var(--white);
+   font-size: var(--fs-label);
+   letter-spacing: .1em;
+   text-transform: uppercase;
+   padding: 2px 8px;
+}
+
+/* small white label */
+.bowl {
+   margin-top: 60px;
+   height: 60px;
+   border-radius: 0 0 100px 100px;
+   background: linear-gradient(#FFF, #E6E4E1);
+   box-shadow: 0 12px 16px rgba(0, 0, 0, .08);
+}
+
+/* half circle bowl */
+.orange-d {
+   width: 30px;
+   height: 30px;
+   right: -10px;
+   bottom: 6px;
+}
+
+.block {
+   width: 54px;
+   height: 54px;
+   margin: 50px auto 0;
+   background: var(--white);
+   box-shadow: 0 6px 10px rgba(0, 0, 0, .08);
+}
+
+/* white square */
+
+/* White card with big soft shadow */
+.product-card {
+   display: flex;
+   gap: 12px;
+   background: var(--white);
+   border-radius: 8px;
+   padding: 16px;
+   box-shadow: 0 14px 30px rgba(0, 0, 0, .1);
+}
+
+.product-main {
+   flex: 1;
+}
+
+.product-head {
+   display: flex;
+   justify-content: space-between;
+}
+
+/* The rating is a small 11px line in the same orange used for buttons and accents. */
+.rating {
+   font-size: 11px;
+   font-weight: 600;
+   color: var(--orange);
+}
+
+.product-img {
+   display: grid;
+   place-items: center;
+   width: 90px;
+   height: 90px;
+   margin: 14px auto;
+   border-radius: 50%;
+   background: var(--peach-pale);
+}
+
+/* peach circle */
+.bud {
+   width: 28px;
+   height: 46px;
+   border-radius: 14px;
+   background: linear-gradient(90deg, #D9A07A, #ECC4A3);
+}
+
+/* small vase inside */
+.product-desc {
+   font-size: 11px;
+   color: var(--grey);
+}
+
+/* Details uses the pale peach button style; Add uses the solid orange shared button style. */
+.product-btns {
+   display: flex;
+   justify-content: space-between;
+   margin-top: 14px;
+}
+
+.swatches {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   border: 1px solid #EEE;
+   border-radius: 6px;
+   padding: 6px;
+}
+
+/* swatch column */
+.swatches li {
+   width: 18px;
+   height: 22px;
+   border-radius: 3px;
+}
+
+/* =====================================================
+   SECTION 7: JOURNAL & SHOP THE LOOK
+   ===================================================== */
+.journal {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   margin-top: 48px;
+}
+
+.journal-panel {
+   background: linear-gradient(135deg, #FF9338, #FFB06A);
+   color: var(--white);
+   padding: 32px 24px;
+}
+
+/* orange gradient */
+.journal-panel h2 {
+   font-family: var(--serif);
+   font-size: var(--fs-head);
+   font-weight: 600;
+   letter-spacing: .15em;
+   text-transform: uppercase;
+   margin-bottom: 12px;
+}
+
+.links {
+   display: flex;
+   gap: 18px;
+   margin-top: 16px;
+}
+
+.links a {
+   font-size: var(--fs-label);
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   border-bottom: 1px solid var(--white);
+   padding-bottom: 2px;
+}
+
+/* underlined links */
+.journal-article {
+   padding: 24px;
+}
+
+.journal-article h3 {
+   margin: 6px 0 10px;
+}
+
+.journal-article h4 {
+   margin: 14px 0 4px;
+}
+
+.look {
+   background: var(--mist);
+   padding: 24px;
+   text-align: center;
+}
+
+.look .small-heading {
+   margin-bottom: 16px;
+}
+
+.look-card {
+   background: var(--white);
+   padding: 12px;
+}
+
+.look-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+/* Compact price label: small font size, orange background, white text. */
+.price {
+   background: var(--orange);
+   color: var(--white);
+   font-size: var(--fs-label);
+   padding: 1px 6px;
+}
+
+/* small orange price tag */
+.look-img {
+   position: relative;
+   height: 80px;
+   margin-top: 10px;
+   background: #F6F6F5;
+}
+
+.bottle {
+   position: absolute;
+   left: 12%;
+   bottom: 8px;
+   width: 14px;
+   height: 50px;
+   border-radius: 3px;
+   background: #E5E1DC;
+}
+
+.orange-e {
+   width: 24px;
+   height: 24px;
+   left: 48%;
+   bottom: 8px;
+}
+
+.slice-small {
+   right: 8%;
+   bottom: 8px;
+   width: 40px;
+   height: 40px;
+}
+
+/* =====================================================
+   SECTION 8: STUDIO & NEWSLETTER
+   ===================================================== */
+.studio {
+   display: grid;
+   grid-template-columns: 1fr 1.4fr;
+   align-items: center;
+   gap: 32px;
+   margin-top: 32px;
+   padding: 40px 32px;
+}
+
+.studio .label {
+   margin: 4px 0 12px;
+}
+
+.studio .body-text {
+   margin-bottom: 20px;
+}
+
+.newsletter {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 16px;
+   background: var(--mist);
+   padding: 22px;
+}
+
+.newsletter .body-text {
+   margin: 6px 0 14px;
+}
+
+.news-form {
+   display: flex;
+   max-width: 330px;
+}
+
+/* Email input uses a small readable font; Join is a white-on-orange submit button. */
+.news-form input {
+   flex: 1;
+   min-width: 0;
+   border: 1px solid #DDD;
+   border-right: 0;
+   padding: 9px 12px;
+   font: inherit;
+   font-size: 11px;
+}
+
+/* white email box */
+.news-form button {
+   background: var(--orange);
+   color: var(--white);
+   border: 0;
+   padding: 0 20px;
+   font-size: var(--fs-label);
+   font-weight: 600;
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   cursor: pointer;
+}
+
+/* orange Join button */
+.news-form button:hover {
+   background: var(--orange-dark);
+}
+
+.sprig {
+   width: 50px;
+   flex-shrink: 0;
+}
+
+/* =====================================================
+   SECTION 9: FOOTER
+   ===================================================== */
+/* Footer links inherit the small label font and grey color, turning orange on hover. */
+.site-footer {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 10px;
+   border-top: 1px solid #E5E5E5;
+   padding: 16px 32px;
+}
+
+/* top border line */
+.site-footer ul {
+   display: flex;
+   gap: 20px;
+}
+
+.site-footer a:hover {
+   color: var(--orange);
+}
+
+/* =====================================================
+   RESPONSIVE: phones and small screens
+   Below 800px, every multi-column layout becomes 1 column
+   ===================================================== */
+@media (max-width: 800px) {
+
+   .hero,
+   .stats-bar,
+   .collections,
+   .crafted,
+   .shop,
+   .journal,
+   .studio {
+      grid-template-columns: 1fr;
+   }
+
+   .hero-art {
+      min-height: 360px;
+   }
+
+   /* Keep the CSS still life fully visible in the stacked mobile hero. */
+   .hero-art .shelf {
+      bottom: 30px;
+   }
+
+   .hero-art .vase-white {
+      bottom: 56px;
+   }
+
+   .hero-art .stems {
+      bottom: 150px;
+   }
+
+   .hero-art .vase-peach {
+      bottom: 104px;
+   }
+
+   .hero-art .orange-a,
+   .hero-art .orange-b,
+   .hero-art .slice-hero {
+      bottom: 52px;
+   }
+
+   .hero-art .orange-c {
+      bottom: 38px;
+   }
+
+   .col {
+      min-height: 240px;
+   }
+
+   .feature-cards {
+      grid-template-columns: 1fr;
+   }
+
+   .shop-images {
+      padding-top: 32px;
+   }
+
+   .newsletter {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+}
+
+/* Respect users who turn off animations (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+   * {
+      transition: none !important;
+   }
+}

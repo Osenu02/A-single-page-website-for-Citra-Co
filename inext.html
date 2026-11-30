@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citra &amp; Co.</title>
+
+  <!-- Google Fonts: Cormorant Garamond (serif headings) + Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External stylesheet (required by the assignment) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== SECTION 1: HEADER, NAVIGATION & PAGE TITLE ========== -->
+  <header class="site-header" id="home">
+    <div class="header-bar">
+
+      <!-- Logo block: orange square "C&" + two-line text -->
+      <a href="#home" class="logo">
+        <span class="logo-mark">C&amp;</span>
+        <span class="logo-text">CITRA<br><em>&amp; CO.</em></span>
+      </a>
+
+      <!-- Centred navigation. Each href matches an id further down the page -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right side: plain "Sign in" link + rounded outline "Bag" button -->
+      <div class="header-actions">
+        <a href="#contact" class="sign-in">Sign in</a>
+        <a href="#shop" class="bag-btn"><span class="bag-dot"></span>Bag (2)</a>
+      </div>
+    </div>
+
+    <!-- Two-line uppercase heading, second line orange -->
+    <h1 class="page-title">
+      Sunlit objects &amp; elements<br>
+      <span class="orange-text">for calm homes</span>
+    </h1>
+  </header>
+
+  <main>
+
+    <!-- ========== SECTION 2: HERO / SIGNATURE COLLECTION ========== -->
+    <section class="hero" aria-labelledby="sig-title">
+
+      <!-- LEFT column: text, colour dots, button -->
+      <div class="hero-text">
+        <p class="hero-intro">Handmade ceramics, dried botanicals and warm citrus tones — curated pieces that bring the slow glow of a late afternoon into every room.</p>
+        <p class="label orange-text">New season · Autumn edit 2026</p>
+
+        <h2 id="sig-title" class="small-heading">Our signature collection</h2>
+
+        <!-- Three small circles = colour dots (dark orange, light orange, peach) -->
+        <p class="finishes">
+          <span class="dot dot-1"></span>
+          <span class="dot dot-2"></span>
+          <span class="dot dot-3"></span>
+          3 finishes
+        </p>
+
+        <p class="hero-copy">Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
+
+        <!-- Solid orange rectangular button -->
+        <a href="#shop" class="btn">Shop now</a>
+      </div>
+
+      <!-- RIGHT column: picture built only from CSS shapes -->
+      <div class="hero-art" role="img" aria-label="White vase, oranges and a peach vase">
+        <div class="shelf"></div>          <!-- light floor/shelf rectangle -->
+        <div class="stems"></div>          <!-- green leaf stems -->
+        <div class="vase-white"></div>     <!-- big white circle -->
+        <div class="vase-peach"></div>     <!-- peach rounded rectangle -->
+        <div class="orange orange-a"></div><!-- orange circles -->
+        <div class="orange orange-b"></div>
+        <div class="orange orange-c"></div>
+        <div class="slice slice-hero"></div><!-- orange slice (striped circle) -->
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3: STATS & TESTIMONIAL BAR ========== -->
+    <section class="stats-bar" aria-label="Highlights and testimonial">
+
+      <!-- LEFT: two numbers on light grey -->
+      <div class="stats">
+        <div><strong class="stat-number">12k+</strong><span class="label grey-text">Happy homes</span></div>
+        <div><strong class="stat-number">340</strong><span class="label grey-text">Handmade pieces</span></div>
+      </div>
+
+      <!-- RIGHT: orange panel with quote, author and two arrow buttons -->
+      <figure class="testimonial">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+          <p>"The peach vase changed the whole mood of our living room. It feels like golden hour all day long."</p>
+          <figcaption>— Amara L., Colombo</figcaption>
+        </blockquote>
+
+        <!-- Arrow buttons (look only, no JavaScript): outline = previous, white = next -->
+        <div class="arrows">
+          <button type="button" class="arrow-btn" aria-label="Previous">←</button>
+          <button type="button" class="arrow-btn arrow-filled" aria-label="Next">→</button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ========== SECTION 4: COLLECTIONS (3 equal columns) ========== -->
+    <section class="collections" id="collections" aria-label="Collections">
+
+      <!-- Column 1: pale blue-grey panel with orange slices and a white ball -->
+      <div class="col col-image" role="img" aria-label="Orange slices and a white sphere">
+        <div class="slice slice-big-a"></div>
+        <div class="slice slice-big-b"></div>
+        <div class="sphere"></div>
+      </div>
+
+      <!-- Column 2: light grey panel with a white card holding three small items -->
+      <div class="col col-rituals">
+        <h2 class="small-heading orange-text">Small rituals</h2>
+        <p class="col-text">Tableware, candles and trinket dishes for slow mornings.</p>
+
+        <div class="items-card">
+          <div><span class="item item-cup"></span><span class="label grey-text">Cup</span></div>
+          <div><span class="item item-dish"></span><span class="label grey-text">Dish</span></div>
+          <div><span class="item item-candle"></span><span class="label grey-text">Candle</span></div>
+        </div>
+
+        <!-- Three page dots, the middle one is orange (active) -->
+        <div class="page-dots"><span></span><span class="on"></span><span></span></div>
+      </div>
+
+      <!-- Column 3: orange panel with a big orange circle and round arrow buttons -->
+      <div class="col col-fresh">
+        <p class="label white-text">Fresh picks</p>
+        <div class="big-orange" role="img" aria-label="A ripe orange"></div>
+        <div class="arrows">
+          <button type="button" class="arrow-btn arrow-round" aria-label="Previous">←</button>
+          <button type="button" class="arrow-btn arrow-round arrow-filled" aria-label="Next">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 5: CRAFTED SLOWLY & FEATURE CARDS ========== -->
+    <section class="crafted" id="about" aria-labelledby="crafted-title">
+
+      <!-- LEFT: heading + paragraph + italic note -->
+      <div>
+        <h2 id="crafted-title" class="small-heading">Crafted slowly, <span class="orange-text">delivered warmly</span></h2>
+        <p class="body-text">Every order is wrapped in recycled paper and dried orange peel — a small, fragrant hello from our studio.</p>
+        <p class="since">Since 2019 · Kandy</p>
+      </div>
+
+      <!-- RIGHT: three bordered cards. The first has class "highlight" (orange border + glow) -->
+      <ul class="feature-cards">
+        <li class="highlight"><span class="label grey-text">Free shipping</span><strong class="card-number">$0</strong><small>orders over $80</small></li>
+        <li><span class="label grey-text">Handmade</span><strong class="card-number">100%</strong><small>small-batch ceramics</small></li>
+        <li><span class="label grey-text">Easy returns</span><strong class="card-number">30d</strong><small>no questions asked</small></li>
+      </ul>
+    </section>
+
+    <!-- ========== SECTION 6: SHOP / STUDIO PICK PRODUCT CARD ========== -->
+    <section class="shop" id="shop" aria-label="Shop">
+
+      <!-- LEFT: product pictures with small white labels ("NEW", "$32") -->
+      <div class="shop-images">
+        <figure class="fig-bowl">
+          <span class="tag">New</span>
+          <div class="bowl"></div>                 <!-- white half-circle bowl -->
+          <div class="orange orange-d"></div>
+        </figure>
+        <figure class="fig-stems">
+          <span class="tag">$32</span>
+          <div class="block"></div>                <!-- white square block -->
+        </figure>
+      </div>
+
+      <!-- RIGHT: white product card with rating, picture, text, 2 buttons, colour swatches -->
+      <article class="product-card">
+        <div class="product-main">
+          <div class="product-head">
+            <p class="label orange-text">Studio pick</p>
+            <p class="rating">★ 4.9</p>
+          </div>
+          <h3 class="small-heading">Amber bud vase</h3>
+
+          <!-- Peach circle with a small vase shape inside -->
+          <div class="product-img"><div class="bud"></div></div>
+
+          <p class="product-desc">Hand-glazed stoneware, 14cm. Perfect for a single stem or dried grass.</p>
+
+          <div class="product-btns">
+            <a href="#shop" class="btn btn-soft">Details</a>   <!-- pale peach button -->
+            <a href="#shop" class="btn">Add — $48</a>          <!-- solid orange button -->
+          </div>
+        </div>
+
+        <!-- Vertical column of 5 colour swatches -->
+        <ul class="swatches" aria-label="Colour options">
+          <li style="background:#FDE3D3"></li>
+          <li style="background:#F5C8B4"></li>
+          <li style="background:#E7EEEE"></li>
+          <li style="background:#EBEBE6"></li>
+          <li style="background:#FFD0A8"></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ========== SECTION 7: JOURNAL & SHOP THE LOOK (3 columns) ========== -->
+    <section class="journal" id="journal" aria-label="Journal">
+
+      <!-- Column 1: orange gradient panel with two underlined links -->
+      <div class="journal-panel">
+        <h2>Designing for stillness</h2>
+        <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
+        <p class="links"><a href="#journal">Read the journal</a><a href="#journal">Styling guide</a></p>
+      </div>
+
+      <!-- Column 2: article text with a list -->
+      <article class="journal-article">
+        <p class="label grey-text">Journal · 05 min</p>
+        <h3 class="small-heading">Five ways to style <span class="orange-text">citrus tones</span></h3>
+        <p class="body-text">Warm oranges pair beautifully with chalky whites and soft greys. Start with one hero object and build around it.</p>
+        <h4 class="label">Inside</h4>
+        <ul class="body-text">
+          <li>— Choosing a focal piece</li>
+          <li>— Layering texture with dried stems</li>
+          <li>— Balancing warm and cool</li>
+        </ul>
+      </article>
+
+      <!-- Column 3: pale blue-grey "Shop the look" card with a small orange price tag -->
+      <aside class="look">
+        <h2 class="small-heading orange-text">Shop the look</h2>
+        <div class="look-card">
+          <div class="look-head"><span class="label">Morning set</span><b class="price">$90</b></div>
+          <div class="look-img">
+            <div class="bottle"></div>
+            <div class="orange orange-e"></div>
+            <div class="slice slice-small"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========== SECTION 8: VISIT OUR STUDIO & NEWSLETTER FORM ========== -->
+    <section class="studio" id="studio" aria-label="Visit our studio">
+
+      <!-- LEFT: studio details + orange button -->
+      <div id="contact">
+        <h2 class="small-heading orange-text">Visit our studio</h2>
+        <p class="label grey-text">Open Thu – Sun · 10am – 6pm</p>
+        <p class="body-text">Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
+        <a href="#contact" class="btn">Book a visit</a>
+      </div>
+
+      <!-- RIGHT: pale blue-grey box with a plain HTML form (no JavaScript) -->
+      <div class="newsletter">
+        <div>
+          <p class="label orange-text">The Citra letter</p>
+          <h3 class="small-heading">Seasonal notes, once a month</h3>
+          <p class="body-text">New collections, studio stories and 10% off your first order.</p>
+
+          <form action="#" method="post" class="news-form">
+            <label for="email" class="visually-hidden">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Your email" required>
+            <button type="submit">Join</button>   <!-- orange submit button -->
+          </form>
+        </div>
+
+        <!-- Small orange line drawing of a plant (inline SVG) -->
+        <svg class="sprig" viewBox="0 0 60 120" fill="none" stroke="#F58220" stroke-width="1.5" aria-hidden="true">
+          <path d="M30 118V30M30 70C14 62 12 46 14 36c14 4 18 16 16 34M30 55c12-6 18-18 16-30-12 4-18 14-16 30M30 30C22 22 24 10 30 2c6 8 8 20 0 28"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== SECTION 9: FOOTER ========== -->
+  <footer class="site-footer">
+    <p class="label grey-text">© 2026 Citra &amp; Co. — Handmade with warmth</p>
+    <ul>
+      <li><a href="#home" class="label grey-text">Instagram</a></li>
+      <li><a href="#home" class="label grey-text">Pinterest</a></li>
+      <li><a href="#home" class="label grey-text">Privacy</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
