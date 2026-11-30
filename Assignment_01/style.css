@@ -34,7 +34,7 @@
    /* all other text */
 
    /* ---- Font sizes (same size = same job everywhere) ---- */
-   --fs-title: 54px;
+   --fs-title: 34px;
    /* page title (h1) */
    --fs-head: 20px;
    /* small uppercase serif headings */
@@ -343,7 +343,7 @@ main,
    letter-spacing: .1em;
    text-transform: uppercase;
    line-height: 1.25;
-   padding: 48px 40px 38px;
+   padding: 34px 40px 28px;
 }
 
 /* =====================================================
@@ -353,7 +353,7 @@ main,
 .hero {
    display: grid;
    grid-template-columns: .9fr 1.1fr;
-   min-height: 480px;
+   min-height: 400px;
    background: linear-gradient(110deg, #F1EEEA, #EEEAE6 58%, #F0EDE9);
 }
 
@@ -415,7 +415,7 @@ main,
 .hero-art {
    position: relative;
    overflow: hidden;
-   min-height: 480px;
+   min-height: 400px;
    background: var(--peach-pale);
 }
 
@@ -447,7 +447,7 @@ main,
    ===================================================== */
 .stats-bar {
    display: grid;
-   grid-template-columns: 1fr 1.5fr;
+   grid-template-columns: 1fr 2fr;
 }
 
 /* left narrower, right wider */
@@ -980,8 +980,8 @@ main,
    grid-template-columns: 1fr 1.4fr;
    align-items: center;
    gap: 40px;
-   margin-top: 38px;
-   padding: 48px 40px;
+   margin-top: 28px;
+   padding: 36px 40px;
 }
 
 .studio .label {
@@ -1142,8 +1142,8 @@ main,
    }
 
    .page-title {
-      padding: 34px 24px 30px;
-      font-size: 38px;
+      padding: 30px 24px 26px;
+      font-size: 30px;
       letter-spacing: .06em;
    }
 
@@ -1207,7 +1207,7 @@ main,
    }
 
    .page-title {
-      font-size: 28px;
+      font-size: 26px;
    }
 
    .testimonial {
