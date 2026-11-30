@@ -55,7 +55,7 @@
   <main>
 
     <!-- ========== SECTION 2: HERO / SIGNATURE COLLECTION ========== -->
-    <section class="hero" aria-labelledby="sig-title">
+    <section class="hero" id="signature" aria-labelledby="sig-title">
 
       <!-- LEFT column: text, colour dots, button -->
       <div class="hero-text">
@@ -78,21 +78,18 @@
         <a href="#shop" class="btn">Shop now</a>
       </div>
 
-      <!-- RIGHT column: picture built only from CSS shapes -->
-      <div class="hero-art" role="img" aria-label="White vase, oranges and a peach vase">
-        <div class="shelf"></div>          <!-- light floor/shelf rectangle -->
-        <div class="stems"></div>          <!-- green leaf stems -->
-        <div class="vase-white"></div>     <!-- big white circle -->
-        <div class="vase-peach"></div>     <!-- peach rounded rectangle -->
-        <div class="orange orange-a"></div><!-- orange circles -->
-        <div class="orange orange-b"></div>
-        <div class="orange orange-c"></div>
-        <div class="slice slice-hero"></div><!-- orange slice (striped circle) -->
+      <!-- RIGHT column: royalty-free still-life photography from Unsplash -->
+      <div class="hero-art">
+        <img
+          src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          alt="Handcrafted ceramic pieces in warm natural light"
+          fetchpriority="high"
+        >
       </div>
     </section>
 
     <!-- ========== SECTION 3: STATS & TESTIMONIAL BAR ========== -->
-    <section class="stats-bar" aria-label="Highlights and testimonial">
+    <section class="stats-bar" id="highlights" aria-label="Highlights and testimonial">
 
       <!-- LEFT: two numbers on light grey -->
       <div class="stats">
@@ -258,7 +255,7 @@
     <section class="studio" id="studio" aria-label="Visit our studio">
 
       <!-- LEFT: studio details + orange button -->
-      <div id="contact">
+      <div class="studio-details" id="contact">
         <h2 class="small-heading orange-text">Visit our studio</h2>
         <p class="label grey-text">Open Thu – Sun · 10am – 6pm</p>
         <p class="body-text">Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
@@ -279,10 +276,8 @@
           </form>
         </div>
 
-        <!-- Small orange line drawing of a plant (inline SVG) -->
-        <svg class="sprig" viewBox="0 0 60 120" fill="none" stroke="#F58220" stroke-width="1.5" aria-hidden="true">
-          <path d="M30 118V30M30 70C14 62 12 46 14 36c14 4 18 16 16 34M30 55c12-6 18-18 16-30-12 4-18 14-16 30M30 30C22 22 24 10 30 2c6 8 8 20 0 28"/>
-        </svg>
+        <!-- Decorative CSS plant mark; hidden from assistive technology. -->
+        <span class="sprig" aria-hidden="true">✳</span>
       </div>
     </section>
   </main>

@@ -34,15 +34,15 @@
    /* all other text */
 
    /* ---- Font sizes (same size = same job everywhere) ---- */
-   --fs-title: 38px;
+   --fs-title: 54px;
    /* page title (h1) */
-   --fs-head: 16px;
+   --fs-head: 20px;
    /* small uppercase serif headings */
-   --fs-num: 22px;
+   --fs-num: 30px;
    /* big serif numbers (12k+, $0, 100%) */
-   --fs-body: 12px;
+   --fs-body: 14px;
    /* normal paragraph text */
-   --fs-label: 10px;
+   --fs-label: 11px;
    /* tiny uppercase labels, nav, buttons */
 }
 
@@ -57,13 +57,19 @@
    padding: 0;
 }
 
+/* Smooth section jumps for the navigation links. */
+html {
+   scroll-behavior: smooth;
+   scroll-padding-top: 18px;
+}
+
 /* box-sizing: padding stays inside width */
 body {
    font-family: var(--sans);
    font-size: var(--fs-body);
-   line-height: 1.6;
+   line-height: 1.7;
    color: var(--ink);
-   background: #E6E6E3;
+   background: #F1EEE9;
 }
 
 ul {
@@ -79,7 +85,7 @@ a {
 .site-header,
 main,
 .site-footer {
-   max-width: 1100px;
+   max-width: 1200px;
    margin: 0 auto;
    background: var(--white);
 }
@@ -149,13 +155,14 @@ main,
    font-weight: 600;
    letter-spacing: .16em;
    text-transform: uppercase;
-   padding: 12px 26px;
-   transition: background .2s;
+   padding: 13px 28px;
+   transition: background .2s, transform .2s;
    /* smooth colour change on hover */
 }
 
 .btn:hover {
    background: var(--orange-dark);
+   transform: translateY(-2px);
 }
 
 /* Soft button: pale peach background with orange text (the "Details" button) */
@@ -178,6 +185,11 @@ main,
    color: var(--white);
    font-size: 11px;
    cursor: pointer;
+   transition: background .2s, color .2s, transform .2s;
+}
+
+.arrow-btn:hover {
+   transform: translateY(-1px);
 }
 
 .arrow-filled {
@@ -209,13 +221,13 @@ main,
    box-shadow: 0 8px 12px rgba(0, 0, 0, .12);
 }
 
-/* Orange slice: a circle with stripes (repeating-conic-gradient) and an orange rim */
+/* Orange slice: a circle with diagonal stripes and an orange rim */
 .slice {
    position: absolute;
    width: 60px;
    height: 60px;
    border-radius: 50%;
-   background: repeating-conic-gradient(#FFB066 0 8deg, var(--white) 8deg 12deg);
+   background: repeating-linear-gradient(45deg, #FFB066 0 5px, var(--white) 5px 9px);
    border: 4px solid var(--orange);
 }
 
@@ -229,7 +241,7 @@ main,
    justify-content: space-between;
    gap: 16px;
    flex-wrap: wrap;
-   padding: 18px 32px;
+   padding: 22px 40px;
 }
 
 .logo {
@@ -263,7 +275,7 @@ main,
 
 .nav-links {
    display: flex;
-   gap: 22px;
+   gap: 24px;
    flex-wrap: wrap;
 }
 
@@ -272,6 +284,7 @@ main,
    letter-spacing: .16em;
    text-transform: uppercase;
    color: var(--grey);
+   transition: color .2s;
 }
 
 .nav-links a:hover,
@@ -325,12 +338,12 @@ main,
 /* Page title: big serif, uppercase, wide letter spacing */
 .page-title {
    font-family: var(--serif);
-   font-size: clamp(26px, 4vw, var(--fs-title));
+   font-size: var(--fs-title);
    font-weight: 600;
    letter-spacing: .1em;
    text-transform: uppercase;
    line-height: 1.25;
-   padding: 40px 32px 30px;
+   padding: 48px 40px 38px;
 }
 
 /* =====================================================
@@ -339,8 +352,8 @@ main,
 /* Grid: two equal columns. Soft diagonal gradient background */
 .hero {
    display: grid;
-   grid-template-columns: 1fr 1fr;
-   min-height: 420px;
+   grid-template-columns: .9fr 1.1fr;
+   min-height: 480px;
    background: linear-gradient(110deg, #F1EEEA, #EEEAE6 58%, #F0EDE9);
 }
 
@@ -349,18 +362,20 @@ main,
    flex-direction: column;
    align-items: flex-start;
    justify-content: center;
-   padding: 42px 48px 42px 56px;
-   max-width: 520px;
+   padding: 52px 44px 52px 56px;
+   max-width: 560px;
 }
 
 .hero-intro {
    color: var(--grey);
-   margin-bottom: 10px;
+   margin-bottom: 14px;
+   font-size: 16px;
+   line-height: 1.8;
 }
 
 .hero .small-heading {
-   margin: 36px 0 10px;
-   font-size: 18px;
+   margin: 34px 0 12px;
+   font-size: 20px;
    letter-spacing: .13em;
 }
 
@@ -393,155 +408,38 @@ main,
 
 .hero-copy {
    color: var(--grey);
-   margin: 18px 0 24px;
+   margin: 18px 0 28px;
 }
 
-/* Picture area. position: relative lets the shapes inside use absolute positions */
+/* Photo area: the warm overlay keeps the royalty-free still life in the page palette. */
 .hero-art {
    position: relative;
    overflow: hidden;
-   min-height: 420px;
+   min-height: 480px;
+   background: var(--peach-pale);
 }
 
-.shelf {
+.hero-art img {
    position: absolute;
-   left: 4%;
-   right: 8%;
-   bottom: 60px;
-   height: 58px;
-   background: linear-gradient(180deg, #F7F6F4, #F3F1EE);
+   top: 0;
+   right: 0;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center 54%;
 }
 
-/* CSS shape: narrow peach-vase display ledge, matching the reference still life. */
-.shelf::before {
+.hero-art::after {
    content: "";
    position: absolute;
-   right: 3%;
-   top: -15px;
-   width: 34%;
-   height: 9px;
-   background: #F5B99F;
-}
-
-/* CSS shape: soft oval shadow beneath the small vase. */
-.shelf::after {
-   content: "";
-   position: absolute;
-   right: 22%;
-   bottom: 4px;
-   width: 50px;
-   height: 10px;
-   border-radius: 50%;
-   background: #E4E1DC;
-}
-
-/* light floor */
-.vase-white {
-   position: absolute;
-   z-index: 2;
-   left: 19%;
-   bottom: 86px;
-   width: 104px;
-   height: 110px;
-   border-radius: 48% 48% 43% 43%;
-   background: radial-gradient(ellipse at 34% 22%, #FFF 0 18%, #F4F3F1 48%, #D9D7D3 100%);
-   box-shadow: 0 12px 20px rgba(0, 0, 0, .12);
-}
-
-/* white round vase */
-.stems {
-   position: absolute;
-   z-index: 1;
-   left: 19%;
-   bottom: 180px;
-   width: 92px;
-   height: 135px;
-   background:
-      radial-gradient(ellipse at 8% 55%, #718B52 0 48%, transparent 52%) 1px 59px / 27px 13px no-repeat,
-      radial-gradient(ellipse at 92% 48%, #718B52 0 48%, transparent 52%) 59px 49px / 28px 13px no-repeat,
-      radial-gradient(ellipse at 8% 52%, #718B52 0 48%, transparent 52%) 9px 34px / 24px 13px no-repeat,
-      radial-gradient(ellipse at 92% 50%, #718B52 0 48%, transparent 52%) 54px 24px / 27px 13px no-repeat,
-      radial-gradient(ellipse at 50% 50%, #718B52 0 48%, transparent 52%) 25px 2px / 18px 28px no-repeat,
-      linear-gradient(77deg, transparent 48%, #70884F 49% 51%, transparent 52%) 32px 0 / 30px 125px no-repeat,
-      linear-gradient(105deg, transparent 48%, #70884F 49% 51%, transparent 52%) 0 17px / 45px 105px no-repeat,
-      linear-gradient(65deg, transparent 48%, #70884F 49% 51%, transparent 52%) 42px 27px / 40px 100px no-repeat;
-}
-
-/* green stems */
-.vase-peach {
-   position: absolute;
-   z-index: 2;
-   right: 24%;
-   bottom: 134px;
-   width: 46px;
-   height: 86px;
-   border-radius: 5px 5px 7px 7px;
-   background: linear-gradient(90deg, #F3BFA6, #F9D6C4, #F0B79C);
-   box-shadow: 0 3px 8px rgba(141, 92, 67, .12);
-}
-
-/* CSS shape: striped dried stems behind the peach vase. */
-.vase-peach::before {
-   content: "";
-   position: absolute;
-   z-index: 1;
-   left: -33px;
-   top: -80px;
-   width: 8px;
-   height: 92px;
-   transform: rotate(-19deg);
-   background: repeating-linear-gradient(45deg, #D5A66E 0 3px, #F5E3C7 3px 6px);
-   box-shadow: 33px -7px 0 -1px #D5A66E;
-}
-
-/* CSS shape: small green sprig rising from the peach vase. */
-.vase-peach::after {
-   content: "";
-   position: absolute;
-   left: 35px;
-   top: -42px;
-   width: 40px;
-   height: 48px;
-   background:
-      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 18px 2px / 12px 23px no-repeat,
-      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 2px 17px / 22px 11px no-repeat,
-      radial-gradient(ellipse at center, #718B52 0 48%, transparent 52%) 24px 24px / 20px 11px no-repeat,
-      linear-gradient(105deg, transparent 48%, #70884F 49% 52%, transparent 53%) center / 32px 46px no-repeat;
-}
-
-/* peach tall vase */
-.orange-a {
-   z-index: 3;
-   width: 40px;
-   height: 40px;
-   left: 56%;
-   bottom: 78px;
-}
-
-.orange-b {
-   z-index: 3;
-   width: 36px;
-   height: 36px;
-   left: 64%;
-   bottom: 84px;
-}
-
-.orange-c {
-   z-index: 3;
-   width: 17px;
-   height: 17px;
-   left: 14%;
-   bottom: 68px;
-}
-
-.slice-hero {
-   z-index: 3;
-   right: 9%;
-   bottom: 82px;
-   width: 48px;
-   height: 48px;
-   clip-path: polygon(0 68%, 100% 0, 72% 86%, 35% 100%);
-   border-radius: 0;
+   top: 0;
+   right: 0;
+   bottom: 0;
+   left: 0;
+   background: linear-gradient(90deg, rgba(29, 27, 25, .08), transparent 42%, rgba(245, 200, 180, .12));
+   pointer-events: none;
 }
 
 /* =====================================================
@@ -556,9 +454,9 @@ main,
 .stats {
    display: flex;
    align-items: center;
-   gap: 32px;
+   gap: 40px;
    background: var(--light-grey);
-   padding: 26px 32px;
+   padding: 30px 40px;
 }
 
 .stats div {
@@ -583,7 +481,7 @@ main,
    gap: 24px;
    background: var(--orange-soft);
    color: var(--white);
-   padding: 22px 32px;
+   padding: 26px 40px;
 }
 
 .quote-mark {
@@ -611,14 +509,19 @@ main,
 .collections {
    display: grid;
    grid-template-columns: repeat(3, 1fr);
-   margin-top: 64px;
-   min-height: 250px;
+   margin-top: 56px;
+   min-height: 300px;
 }
 
 /* 3 equal columns */
 .col {
    position: relative;
-   padding: 24px;
+   padding: 30px;
+}
+
+/* Keep each collection panel equal in height when its copy wraps. */
+.collections > .col {
+   min-height: 300px;
 }
 
 /* Column 1 */
@@ -673,7 +576,7 @@ main,
    align-items: flex-end;
    background: var(--white);
    border-radius: 4px;
-   padding: 16px;
+   padding: 22px 16px;
 }
 
 .items-card div {
@@ -741,8 +644,8 @@ main,
 }
 
 .big-orange {
-   width: 150px;
-   height: 150px;
+   width: 170px;
+   height: 170px;
    margin: 0 auto;
    border-radius: 50%;
    background: radial-gradient(circle at 35% 30%, #FFB26B, #F07A18 70%);
@@ -756,8 +659,8 @@ main,
    display: grid;
    grid-template-columns: 1fr 1.6fr;
    align-items: center;
-   gap: 32px;
-   padding: 36px 32px;
+   gap: 40px;
+   padding: 52px 40px;
 }
 
 .crafted .body-text {
@@ -784,7 +687,14 @@ main,
    text-align: center;
    border: 1px solid var(--border);
    border-radius: 6px;
-   padding: 20px 10px;
+   padding: 24px 12px;
+   background: #FFFEFC;
+   transition: transform .2s, box-shadow .2s;
+}
+
+.feature-cards li:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 12px 24px rgba(29, 27, 25, .08);
 }
 
 /* thin bordered card */
@@ -814,9 +724,9 @@ main,
    display: grid;
    grid-template-columns: 1.1fr 1fr;
    align-items: center;
-   gap: 24px;
+   gap: 36px;
    background: var(--mist);
-   padding: 32px;
+   padding: 42px;
 }
 
 .shop-images {
@@ -881,9 +791,9 @@ main,
    display: flex;
    gap: 12px;
    background: var(--white);
-   border-radius: 8px;
-   padding: 16px;
-   box-shadow: 0 14px 30px rgba(0, 0, 0, .1);
+   border-radius: 10px;
+   padding: 22px;
+   box-shadow: 0 16px 36px rgba(0, 0, 0, .1);
 }
 
 .product-main {
@@ -905,9 +815,9 @@ main,
 .product-img {
    display: grid;
    place-items: center;
-   width: 90px;
-   height: 90px;
-   margin: 14px auto;
+   width: 110px;
+   height: 110px;
+   margin: 18px auto;
    border-radius: 50%;
    background: var(--peach-pale);
 }
@@ -955,13 +865,13 @@ main,
 .journal {
    display: grid;
    grid-template-columns: repeat(3, 1fr);
-   margin-top: 48px;
+   margin-top: 56px;
 }
 
 .journal-panel {
    background: linear-gradient(135deg, #FF9338, #FFB06A);
    color: var(--white);
-   padding: 32px 24px;
+   padding: 38px 30px;
 }
 
 /* orange gradient */
@@ -990,7 +900,7 @@ main,
 
 /* underlined links */
 .journal-article {
-   padding: 24px;
+   padding: 30px;
 }
 
 .journal-article h3 {
@@ -1003,7 +913,7 @@ main,
 
 .look {
    background: var(--mist);
-   padding: 24px;
+   padding: 30px;
    text-align: center;
 }
 
@@ -1069,9 +979,9 @@ main,
    display: grid;
    grid-template-columns: 1fr 1.4fr;
    align-items: center;
-   gap: 32px;
-   margin-top: 32px;
-   padding: 40px 32px;
+   gap: 40px;
+   margin-top: 38px;
+   padding: 48px 40px;
 }
 
 .studio .label {
@@ -1088,7 +998,7 @@ main,
    align-items: center;
    gap: 16px;
    background: var(--mist);
-   padding: 22px;
+   padding: 28px;
 }
 
 .newsletter .body-text {
@@ -1122,6 +1032,7 @@ main,
    letter-spacing: .16em;
    text-transform: uppercase;
    cursor: pointer;
+   transition: background .2s;
 }
 
 /* orange Join button */
@@ -1130,8 +1041,17 @@ main,
 }
 
 .sprig {
-   width: 50px;
+   display: grid;
+   place-items: center;
+   width: 58px;
+   height: 110px;
    flex-shrink: 0;
+   color: var(--orange);
+   font-family: var(--serif);
+   font-size: 78px;
+   line-height: 1;
+   opacity: .72;
+   transform: rotate(-18deg);
 }
 
 /* =====================================================
@@ -1145,7 +1065,7 @@ main,
    flex-wrap: wrap;
    gap: 10px;
    border-top: 1px solid #E5E5E5;
-   padding: 16px 32px;
+   padding: 20px 40px;
 }
 
 /* top border line */
@@ -1175,34 +1095,7 @@ main,
    }
 
    .hero-art {
-      min-height: 360px;
-   }
-
-   /* Keep the CSS still life fully visible in the stacked mobile hero. */
-   .hero-art .shelf {
-      bottom: 30px;
-   }
-
-   .hero-art .vase-white {
-      bottom: 56px;
-   }
-
-   .hero-art .stems {
-      bottom: 150px;
-   }
-
-   .hero-art .vase-peach {
-      bottom: 104px;
-   }
-
-   .hero-art .orange-a,
-   .hero-art .orange-b,
-   .hero-art .slice-hero {
-      bottom: 52px;
-   }
-
-   .hero-art .orange-c {
-      bottom: 38px;
+      min-height: 390px;
    }
 
    .col {
@@ -1221,11 +1114,136 @@ main,
       flex-direction: column;
       align-items: flex-start;
    }
+
+   .sprig {
+      display: none;
+   }
 }
 
-/* Respect users who turn off animations (accessibility) */
+/* Tablet and phone spacing: keep navigation and feature groups comfortable. */
+@media (max-width: 600px) {
+   .header-bar {
+      justify-content: center;
+      padding: 20px 22px;
+   }
+
+   .header-bar nav {
+      order: 3;
+      width: 100%;
+   }
+
+   .nav-links {
+      justify-content: center;
+      gap: 12px 18px;
+   }
+
+   .header-actions {
+      margin-left: auto;
+   }
+
+   .page-title {
+      padding: 34px 24px 30px;
+      font-size: 38px;
+      letter-spacing: .06em;
+   }
+
+   .hero-text {
+      padding: 38px 26px 42px;
+   }
+
+   .hero-art {
+      min-height: 320px;
+   }
+
+   .stats {
+      justify-content: space-around;
+      gap: 18px;
+      padding: 24px 20px;
+   }
+
+   .testimonial {
+      gap: 14px;
+      padding: 22px 20px;
+   }
+
+   .collections {
+      margin-top: 32px;
+   }
+
+   .crafted,
+   .shop,
+   .studio {
+      padding: 34px 24px;
+   }
+
+   .feature-cards {
+      gap: 10px;
+   }
+
+   .shop-images {
+      gap: 20px;
+   }
+
+   .product-btns {
+      gap: 10px;
+      flex-wrap: wrap;
+   }
+
+   .journal {
+      margin-top: 28px;
+   }
+
+   .site-footer {
+      justify-content: center;
+      text-align: center;
+      padding: 20px 24px;
+   }
+}
+
+/* Narrow phones: stack compact product and form controls without overflow. */
+@media (max-width: 380px) {
+   .header-actions {
+      margin: 0;
+   }
+
+   .page-title {
+      font-size: 28px;
+   }
+
+   .testimonial {
+      flex-wrap: wrap;
+   }
+
+   .testimonial blockquote {
+      min-width: 70%;
+   }
+
+   .product-card {
+      padding: 14px;
+   }
+
+   .news-form {
+      width: 100%;
+   }
+
+   .site-footer ul {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+   }
+}
+
+/* Honour reduced-motion preferences while preserving hover and anchor states. */
 @media (prefers-reduced-motion: reduce) {
-   * {
-      transition: none !important;
+   html {
+      scroll-behavior: auto;
+   }
+
+   *,
+   *::before,
+   *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
    }
 }
