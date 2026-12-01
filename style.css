@@ -531,6 +531,13 @@ main,
    overflow: hidden;
 }
 
+.col-image img {
+   display: block;
+   width: 100%;
+   height: 300px;
+   object-fit: cover;
+}
+
 .slice-big-a {
    top: 40px;
    left: 38%;
@@ -813,13 +820,19 @@ main,
 }
 
 .product-img {
-   display: grid;
-   place-items: center;
+   overflow: hidden;
    width: 110px;
    height: 110px;
    margin: 18px auto;
    border-radius: 50%;
    background: var(--peach-pale);
+}
+
+.product-img img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
 }
 
 /* peach circle */
@@ -858,6 +871,12 @@ main,
    height: 22px;
    border-radius: 3px;
 }
+
+.swatch-peach-pale { background: #FDE3D3; }
+.swatch-peach { background: #F5C8B4; }
+.swatch-mist { background: #E7EEEE; }
+.swatch-stone { background: #EBEBE6; }
+.swatch-apricot { background: #FFD0A8; }
 
 /* =====================================================
    SECTION 7: JOURNAL & SHOP THE LOOK
